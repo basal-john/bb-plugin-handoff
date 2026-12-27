@@ -2,7 +2,7 @@
 // is a lie: the files the agent reads about are on a disk it cannot see. These
 // tests pin down what travels and what the document promises.
 import { describe, expect, it } from "vitest";
-import type { BbPluginApi } from "@bb/plugin-sdk";
+import type { BbPluginApi } from "@get-bb/plugin-sdk";
 import type { CapturedSession } from "./capture";
 import { renderHandoff, startHandoff } from "./handoff";
 import type { TransferPlan, WorkingState } from "./machines";

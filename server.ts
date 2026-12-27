@@ -5,7 +5,7 @@
 // installed provider (Codex, Claude Code, Cursor, …) seeded with it.
 // In ("adopt", see adopt/): take a session that ran OUTSIDE bb — Claude Code,
 // Codex, or Gemini CLI — and continue it as a bb thread.
-import { defineRpcContract, type BbPluginApi } from "@bb/plugin-sdk";
+import { defineRpcContract, type BbPluginApi } from "@get-bb/plugin-sdk";
 import { z } from "zod";
 import { adoptCommandSpecs, runAdoptCli } from "./adopt/cli";
 import { adoptRpcShape, createAdoptRpcHandlers } from "./adopt/rpc";
@@ -316,16 +316,28 @@ export default async function plugin(bb: BbPluginApi) {
             : { providerId },
       );
       return {
-        models: options.models.map((model) => ({
-          model: model.model,
-          displayName: model.displayName,
-          isDefault: model.isDefault,
-          defaultReasoningEffort: model.defaultReasoningEffort,
-          supportedReasoningEfforts: model.supportedReasoningEfforts.map((effort) => ({
-            reasoningEffort: effort.reasoningEffort,
-            description: effort.description,
-          })),
-        })),
+        models: options.models.flatMap((model) => {
+          const supportedReasoningEfforts = model.supportedReasoningEfforts.flatMap((effort) => {
+            const level = reasoningLevelSchema.safeParse(effort.reasoningEffort);
+            return level.success
+              ? [{ reasoningEffort: level.data, description: effort.description }]
+              : [];
+          });
+          const parsedDefault = reasoningLevelSchema.safeParse(model.defaultReasoningEffort);
+          const defaultReasoningEffort = parsedDefault.success
+            ? parsedDefault.data
+            : supportedReasoningEfforts[0]?.reasoningEffort;
+          if (!defaultReasoningEffort) return [];
+          return [
+            {
+              model: model.model,
+              displayName: model.displayName,
+              isDefault: model.isDefault,
+              defaultReasoningEffort,
+              supportedReasoningEfforts,
+            },
+          ];
+        }),
       };
     },
     async startHandoff({

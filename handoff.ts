@@ -1,7 +1,7 @@
 // Handoff delivery: render the captured session into a markdown handoff
 // document, upload it as a project attachment, and spawn the target-provider
 // thread seeded with it.
-import type { BbPluginApi } from "@bb/plugin-sdk";
+import type { BbPluginApi } from "@get-bb/plugin-sdk";
 import { CAPS, captureThread, type CapturedSession, type TranscriptEntry } from "./capture";
 import {
   captureWorkingState,

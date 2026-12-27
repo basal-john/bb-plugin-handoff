@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { BbPluginApi } from "@bb/plugin-sdk";
+import type { BbPluginApi } from "@get-bb/plugin-sdk";
 import { captureWorkingState, planTransfer, TransferError, type WorkspaceMode } from "./machines";
 
 const MACBOOK = { id: "host_mac", name: "Vedrans-MacBook-Pro", status: "connected" as const };

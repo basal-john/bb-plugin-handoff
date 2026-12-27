@@ -1,8 +1,7 @@
-// bb-plugin-handoff — frontend: two surfaces, one per direction.
+// bb-plugin-handoff frontend: the Hand off thread panel.
 //
-// Out: the "Hand off" thread panel — an operate-mode surface inside bb's
-// shell that reads as one quiet form (route header source → target, target
-// picker, workspace, notes) with a sticky action footer that turns into a
+// Operate-mode surface inside bb shell: route header source to target,
+// target picker, workspace, notes, sticky action footer that becomes a
 // live progress rail during a handoff.
 // Adopt stays on the CLI (bb handoff adopt). No compose-screen section.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -12,7 +11,7 @@ import {
   useBbNavigate,
   useRealtime,
   useRpc,
-} from "@bb/plugin-sdk/app";
+} from "@get-bb/plugin-sdk/app";
 import { toast } from "sonner";
 import type { rpcContract } from "./server";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
@@ -1170,7 +1169,9 @@ function HandoffPanel({ threadId, params }: { threadId: string; params?: unknown
 }
 
 export default definePluginApp((app) => {
-  app.slots.threadPanelAction({
+  app.slots.experimental_tab({
+    context: { kind: "thread" },
+    availability: "action",
     id: "handoff",
     title: "Hand off",
     icon: "ArrowTurnForward",

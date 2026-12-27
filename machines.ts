@@ -2,7 +2,7 @@
 // so moving a session to another one is three decisions: which host, which
 // workspace on that host, and what working state has to travel alongside the
 // transcript because the git remote does not carry it.
-import type { BbPluginApi } from "@bb/plugin-sdk";
+import type { BbPluginApi } from "@get-bb/plugin-sdk";
 
 export type WorkspaceMode = "reuse" | "checkout" | "worktree" | "personal";
 
